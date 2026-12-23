@@ -3,7 +3,8 @@
         home: { file: "Home", title: "首页" },
         links: { file: "Links", title: "网址导航" },
         about: { file: "About", title: "关于我们" },
-        settings: { file: "Settings", title: "设置" }
+        settings: { file: "Settings", title: "设置" },
+        blog:{ file: "Blog", title: "博客" }
     };
     const data = window.YELINK_DATA || { categories: [], links: [] };
     const container = document.querySelector("#view-content");

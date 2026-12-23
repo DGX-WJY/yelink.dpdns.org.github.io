@@ -1,0 +1,33 @@
+name = "devicehub-relay"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+assets = { directory = "./public", binding = "ASSETS" }
+
+# 敏感值一律通过 secret 注入，禁止写在这里
+#   DEVICE_TOKEN     : 设备端令牌（所有 MCU 共用，可后续按设备拆分）
+#   ADMIN_TOKEN      : 控制台管理员口令，用于 /api/login 换会话令牌
+#   SESSION_SECRET   : 签发会话令牌的 HMAC 密钥（建议与 ADMIN_TOKEN 不同）
+[vars]
+LOCATION_HINT = "apac"
+
+# 部署时若缺少以下 secret，wrangler 会直接报错，避免裸奔上线
+[secrets]
+required = ["DEVICE_TOKEN", "ADMIN_TOKEN", "SESSION_SECRET"]
+
+# KV：遥测快照 + 无 WS 设备的命令兜底
+[[kv_namespaces]]
+binding = "COMMANDS"
+id = "替换成你的KV_ID"
+
+# Durable Object：WebSocket 房间（支持 Hibernation）
+[[durable_objects.bindings]]
+name = "DEVICEROOM"
+class_name = "DeviceRoom"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["DeviceRoom"]
+
+[observability]
+enabled = true
+head_sampling_rate = 1

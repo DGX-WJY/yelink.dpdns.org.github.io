@@ -4,7 +4,8 @@ window.YELINK_DATA = {
         { id: "dev", name: "开发" },
         { id: "design", name: "设计" },
         { id: "learn", name: "学习" },
-        { id: "life", name: "生活" }
+        { id: "life", name: "生活" },
+        { id: "test", name: "测试" }
     ],
     links: [
         {
@@ -117,5 +118,15 @@ window.YELINK_DATA = {
             category: "life",
             keywords: "美食 菜谱 cooking"
         }
-    ]
+    ],
+    blog:[
+        {
+            name: "test",
+            desc:"test",
+            mark:"TS",
+            category:"test",
+            keywords:"测试",
+            featured: true
+        }
+    ]   
 };

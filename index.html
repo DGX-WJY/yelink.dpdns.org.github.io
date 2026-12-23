@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="YELINK，简洁、私密的个人网址导航。">
+    <meta name="logo" content="./media/img/YELOGO.svg">
+    <title>YELINK · 我的网址导航</title>
+    <link rel="stylesheet" href="./style/style.css">
+    <link rel="stylesheet" href="./style/styles2.css">
+    <script src="./javascripts/data.js" defer></script>
+    <script src="./javascripts/script.js" defer></script>
+    <script src="./javascripts/script2.js" defer></script>
+</head>
+<body>
+    <header class="site-header"><!-- 顶部中间标题栏 -->
+        <h1><a href="#home" data-route="home">连接一切·见证更多</a></h1>
+        <div class="header-content"><!-- 顶部中间标题栏内容区域 -->
+            <p>把常用网站，放在触手可及的地方。</p>
+            <button id="theme-toggle" class="icon-button" type="button">深色模式</button>
+        </div>
+    </header>
+
+    <main class="hero"><!-- 顶部中间内容区域 -->
+        <div class="hero-text">
+            <p class="eyebrow">YOUR PERSONAL START PAGE</p>
+            <h2><span id="greeting">你好</span>，欢迎来到 YELINK</h2>
+            <p>少一点寻找，多一点专注。从这里开始今天的浏览。</p>
+            <a class="primary-button" href="#links" data-route="links">开始浏览</a>
+        </div>
+        <div class="pixel-clock" id="pixel-clock" role="timer" aria-label="当前时间"><!-- 顶部中间内容区域·右侧时间 -->
+            <div class="pixel-digits" id="pixel-digits" aria-hidden="true"></div>
+            <p class="pixel-caption" id="clock-caption">按时间自动切换</p>
+        </div>
+    </main>
+
+    <nav class="main-nav" aria-label="主导航"><!-- 顶部中间导航栏·不跟随滚动 -->
+        <div class="nav-inner">
+            <ul>
+                <li><a href="#home" data-route="home">首页</a></li>
+                <li><a href="#links" data-route="links">网址导航</a></li>
+                <li><a href="#about" data-route="about">关于我们</a></li>
+                <li><a href="#settings" data-route="settings">设置</a></li>
+            </ul>
+            <search><!-- 顶部中间搜索栏 -->
+                <form id="search-form" role="search">
+                    <input id="site-search" type="search" placeholder="搜索当前页面" aria-label="搜索当前页面" autocomplete="off">
+                    <button type="submit">搜索</button>
+                </form>
+            </search>
+        </div>
+    </nav>
+
+    <div class="content-layout">
+        <aside class="panel sidebar-left"><!-- 内容区域左侧 -->
+            <h2>快速开始</h2>
+            <div><!-- 侧边栏·左内容区域 -->
+                <ol class="guide-list">
+                    <li>打开网址导航</li>
+                    <li>按分类或关键词查找</li>
+                    <li>在新标签页中访问</li>
+                </ol>
+                <a class="text-link" href="#links" data-route="links">浏览全部导航</a>
+            </div>
+        </aside>
+
+        <section id="view-content" class="panel content-primary" aria-live="polite"><!-- 中间部分内容区域1 -->
+            <h2>内容区域</h2>
+            <p class="loading-text">正在加载页面…</p>
+        </section>
+
+        <aside class="panel sidebar-right"><!-- 内容区域右侧 -->
+            <h2>今日</h2>
+            <div><!-- 侧边栏·右内容区域 -->
+                <p id="current-date" class="current-date"></p>
+                <dl class="side-stats">
+                    <div><dt>收录网站</dt><dd data-stat="links">0</dd></div>
+                    <div><dt>实用分类</dt><dd data-stat="categories">0</dd></div>
+                </dl>
+                <p class="privacy-note">无需注册，偏好设置仅保存在本地浏览器。</p>
+            </div>
+        </aside>
+
+        <section class="panel content-secondary"><!-- 中间部分内容区域2 -->
+            <div class="section-heading">
+                <h2>精选直达</h2>
+                <a href="#links" data-route="links">查看全部</a>
+            </div>
+            <div class="quick-links" data-quick-links></div>
+        </section>
+    </div>
+
+    <footer class="site-footer"><!-- 底部中间页脚 -->
+        <p><strong>YELINK</strong>，让出发更简单。</p>
+        <div><!-- 底部中间页脚内容区域 -->
+            <a href="#about" data-route="about">关于我们</a>
+            <a href="#settings" data-route="settings">偏好设置</a>
+        </div>
+        <section><!-- 底部中间页脚内容区域 -->
+            <p>© <span id="current-year"></span> YELINK · 本地优先</p>
+        </section>
+    </footer>
+</body>
+</html>

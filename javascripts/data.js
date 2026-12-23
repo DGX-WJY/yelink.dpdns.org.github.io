@@ -119,7 +119,7 @@ window.YELINK_DATA = {
             keywords: "美食 菜谱 cooking"
         }
     ],
-    blog:[
+    blog: [
         {
             name: "test",
             desc:"test",
@@ -128,5 +128,5 @@ window.YELINK_DATA = {
             keywords:"测试",
             featured: true
         }
-    ]   
+    ]
 };

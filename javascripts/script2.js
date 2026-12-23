@@ -6,7 +6,7 @@
         settings: { file: "Settings", title: "设置" },
         blog:{ file: "Blog", title: "博客" }
     };
-    const data = window.YELINK_DATA || { categories: [], links: [] };
+    const data = window.YELINK_DATA || { categories: [], links: [], blog:[] };
     const container = document.querySelector("#view-content");
     let requestId = 0;
 

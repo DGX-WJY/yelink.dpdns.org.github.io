@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YELINK</title>
+<style>
+    :root{
+        /* ===== 配色：以矩阵绿背景为底，文本红色，卡片灰色磨砂玻璃 ===== */
+        --neon:      #39ff14;   /* 背景代码雨主色（矩阵绿） */
+        --red:       #ff3b30;   /* 主文本红 */
+        --red-soft:  #ff6a5c;   /* 次级红 */
+        --red-dim:   rgba(231, 35, 25, 0.733);
+        --glass:     rgba(128,128,128,.14);  /* 灰色磨砂玻璃 */
+        --glass-2:   rgba(160,160,160,.08);
+        --stroke:    rgba(255,255,255,.14);
+        --text-dim:  #d8d8d8;
+        --mono: "SFMono-Regular", ui-monospace, "JetBrains Mono", Consolas,
+                "Courier New", "PingFang SC", "Microsoft YaHei", monospace;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html,body{height:100%;background:#000;overflow:hidden;font-family:var(--mono);}
+
+    /* ===== 背景层：替换成你自己的 SVG（1920*1080）===== */
+    .bg{
+        position:fixed; inset:0; z-index:0;
+        background:#000 url("./media/img/YE-LINK.svg") center/cover no-repeat;
+    }
+    /* 背景压暗 + 轻微扫描线，让红色文字更突出 */
+    
+
+    .wrap{
+        position:relative; z-index:1; height:100%;
+        display:flex; align-items:center; justify-content:center; padding:20px;
+    }
+
+    /* ===== 磨砂玻璃卡片 ===== */
+    .card{
+        position:relative;
+        width:100%; max-width:460px;
+        padding:44px 36px 34px;
+        text-align:center;
+        background:linear-gradient(160deg, var(--glass), var(--glass-2));
+        border:1px solid var(--stroke);
+        border-radius:14px;
+        backdrop-filter:blur(14px) saturate(120%);
+        -webkit-backdrop-filter:blur(14px) saturate(120%);
+        box-shadow:0 24px 60px rgb(0, 0, 0), inset 0 1px 0 rgba(255, 255, 255, 0.349);
+        animation:rise .7s cubic-bezier(.22,1,.36,1) both;
+    }
+    /* 卡片四角装饰 */
+    .card::before,.card::after{
+        content:""; position:absolute; width:28px; height:28px; pointer-events:none;
+        border:2px solid var(--red-dim);
+    }
+    .card::before{top:12px; left:12px; border-right:0; border-bottom:0;}
+    .card::after{bottom:12px; right:12px; border-left:0; border-top:0;}
+
+    @keyframes rise{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+
+    /* ===== Logo：替换成你自己的（把 xxx 换掉）===== */
+    .logo{
+        width:72px; height:72px; margin:0 auto 20px;
+        display:flex; align-items:center; justify-content:center;
+        font-size:26px; font-weight:800; letter-spacing:-1px;
+        color:var(--red);
+        background:url("./media/img/YELOGO.svg") center/contain no-repeat;  /* ← 换成你的 logo，如 ./logo.svg */
+        border:1px dashed var(--red-dim);
+        border-radius:12px;
+        text-shadow:0 0 12px rgba(255,59,48,.5);
+    }
+
+    .brand{
+        font-size:24px; letter-spacing:10px; color:var(--neon);
+        text-transform:uppercase; margin-bottom:20px;
+    }
+
+    h1{
+        font-size:21px; font-weight:700; margin-bottom:12px;
+        color:var(--red);
+        text-shadow:0 0 14px rgba(255,59,48,.45);
+    }
+    h1 .cursor{
+        display:inline-block; width:9px; height:1.05em; vertical-align:-2px;
+        background:var(--red); margin-left:4px; animation:blink 1s steps(1) infinite;
+    }
+    @keyframes blink{50%{opacity:0;}}
+
+    .desc{
+        font-size:13px; line-height:1.85; color:var(--text-dim);
+        margin-bottom:26px;
+    }
+    .desc .err{color:var(--red-soft);}
+
+    /* 终端风格进度条 */
+    .term{
+        display:flex; align-items:center; gap:8px;
+        font-size:11px; color:var(--red-dim); text-align:left; margin-bottom:10px;
+    }
+    .term .dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);animation:blink 1.4s steps(1) infinite;}
+    .progress{
+        height:3px; width:100%;
+        background:rgba(255,255,255,.08); border-radius:999px; overflow:hidden; margin-bottom:18px;
+    }
+    .progress>i{
+        display:block; height:100%; width:40%; border-radius:999px;
+        background:linear-gradient(90deg, var(--red), #ff9f1a);
+        box-shadow:0 0 10px var(--red);
+        animation:loading 1.2s ease-in-out infinite;
+    }
+    @keyframes loading{0%{transform:translateX(-120%);}100%{transform:translateX(320%);}}
+
+    .hint{font-size:12px; color:var(--text-dim);}
+    .hint a{color:var(--red-soft); text-decoration:none; border-bottom:1px dashed var(--red-dim);}
+    .hint a:hover{color:var(--red); text-shadow:0 0 8px rgba(255,59,48,.5);}
+
+    .noscript{margin-top:14px; font-size:12px; color:#ffb3ad;}
+
+    @media (max-width:480px){ .card{padding:36px 24px 30px;} }
+</style>
+</head>
+<body>
+
+<!-- 背景：把 xxx.svg 换成你的 1920*1080 SVG 文件 -->
+<div class="bg"></div>
+
+<div class="wrap">
+    <div class="card">
+        <!-- Logo：把里面的 xxx 换成你的 logo（或替换上方 background 的 xxx） -->
+        <div class="logo"></div>
+
+        <div class="brand">YELINK</div>
+        <h1>正在为你跳转<span class="cursor"></span></h1>
+        <p class="desc">
+            <span class="err">ERR_PAGE_NOT_FOUND</span><br>
+            你访问的页面不存在或已迁移<br>
+            即将返回主页，请稍候...
+        </p>
+
+        <div class="term"><span class="dot"></span><span>REDIRECTING TO INDEX…</span></div>
+        <div class="progress"><i></i></div>
+
+        <p class="hint">若未自动跳转，请 <a href="/" id="manualLink">点击这里</a></p>
+        <noscript><p class="noscript">请启用 JavaScript 后重试</p></noscript>
+    </div>
+</div>
+
+<script>
+(() => {
+    const pathname = location.pathname;
+    const parts = pathname.split("/").filter(Boolean);
+    const indexMarker = parts.findIndex((part) => part.toLowerCase() === "index.html");
+    let basePath = "/";
+
+    if (indexMarker >= 0) {
+        basePath = `/${parts.slice(0, indexMarker).join("/")}${parts.slice(0, indexMarker).length ? "/" : ""}`;
+    } else if (location.hostname.endsWith("github.io") || location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+        const repoName = "yelink";
+        if (parts[0] && parts[0].toLowerCase() === repoName) basePath = `/${repoName}/`;
+    }
+
+    const indexPath = `${basePath === "/" ? "/" : basePath}index.html`;
+    const target = `${indexPath}?__yelink_path=${encodeURIComponent(pathname)}`;
+
+    const link = document.getElementById("manualLink");
+    if (link) link.href = target;
+
+    // 短暂展示动画后跳转（想立即跳转把 900 改成 0）
+    setTimeout(() => { location.replace(target); }, 900);
+})();
+</script>
+</body>
+</html>

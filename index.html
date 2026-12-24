@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="YELINK，简洁、私密的个人网址导航。">
+    <meta name="logo" content="./media/img/YELOGO.svg">
+    <title>YELINK · 我的网址导航</title>
+    <link rel="stylesheet" href="./style/style.css">
+    <link rel="stylesheet" href="./style/styles2.css">
+    <script src="./javascripts/links-data.js" defer></script>
+    <script src="./javascripts/blogs-data.js" defer></script>
+    <script src="./javascripts/script.js" defer></script>
+    <script src="./javascripts/script2.js" defer></script>
+</head>
+<body>
+    <header class="site-header"><!-- 顶部中间标题栏 -->
+        <h1>
+            <a href="./index.html/home" data-route="home">
+                <img class="site-logo" src="./media/img/YELOGO.svg" alt="YELINK">
+                <span>连接一切·见证更多</span>
+            </a>
+        </h1>
+        <div class="header-content"><!-- 顶部中间标题栏内容区域 -->
+            <p>把常用网站，放在触手可及的地方。</p>
+            <div class="style-switcher" aria-label="界面样式方案">
+                <button type="button" data-style-scheme="glass" aria-pressed="true">玻璃青</button>
+                <button type="button" data-style-scheme="ink" aria-pressed="false">墨蓝</button>
+                <button type="button" data-style-scheme="sand" aria-pressed="false">暖砂</button>
+            </div>
+            <button id="theme-toggle" class="icon-button" type="button">深色模式</button>
+        </div>
+    </header>
+
+    <main class="hero"><!-- 顶部中间内容区域 -->
+        <div class="hero-text">
+            <p class="eyebrow">YOUR PERSONAL START PAGE</p>
+            <h2><span id="greeting">你好</span>，欢迎来到 YELINK</h2>
+            <p>少一点寻找，多一点专注。从这里开始今天的浏览。</p>
+            <a class="primary-button" href="./index.html/links" data-route="links">开始浏览</a>
+        </div>
+        <div class="pixel-clock" id="pixel-clock" role="timer" aria-label="当前时间"><!-- 顶部中间内容区域·右侧时间 -->
+            <div class="pixel-digits" id="pixel-digits" aria-hidden="true"></div>
+            <p class="pixel-caption" id="clock-caption">按时间自动切换</p>
+        </div>
+    </main>
+
+    <nav class="main-nav" aria-label="主导航"><!-- 顶部中间导航栏·不跟随滚动 -->
+        <div class="nav-inner">
+            <ul>
+                <li><a href="./index.html/home" data-route="home">首页</a></li>
+                <li><a href="./index.html/links" data-route="links">网址导航</a></li>
+                <li><a href="./index.html/blogs" data-route="blogs">博客</a></li>
+                <li><a href="./index.html/about" data-route="about">关于我们</a></li>
+                <li><a href="./index.html/settings" data-route="settings">设置</a></li>
+            </ul>
+            <search><!-- 顶部中间搜索栏 -->
+                <form id="search-form" role="search">
+                    <input id="site-search" type="search" placeholder="搜索当前页面" aria-label="搜索当前页面" autocomplete="off">
+                    <button type="submit">搜索</button>
+                </form>
+            </search>
+        </div>
+    </nav>
+
+    <div class="content-layout">
+        <div class="sidebar-stack sidebar-stack-left">
+            <aside class="panel sidebar-left"><!-- 内容区域左侧 -->
+                <h2>快速开始</h2>
+                <div><!-- 侧边栏·左内容区域 -->
+                    <ol class="guide-list">
+                        <li>打开网址导航</li>
+                        <li>按分类或关键词查找</li>
+                        <li>在新标签页中访问</li>
+                    </ol>
+                    <a class="text-link" href="./index.html/links" data-route="links">浏览全部导航</a>
+                </div>
+            </aside>
+            <aside id="blog-timeline-panel" class="panel blog-side-panel" hidden>
+                <h2>时间线</h2>
+                <input id="blog-view-search" type="search" placeholder="搜索文章、简介或标签" autocomplete="off">
+                <div class="timeline-mode-switch" aria-label="时间线收束方式">
+                    <button type="button" data-timeline-mode="month" aria-pressed="true">按月收束</button>
+                    <button type="button" data-timeline-mode="year" aria-pressed="false">按年收束</button>
+                </div>
+                <div class="filter-bar" id="blog-view-filters" aria-label="博客分类"></div>
+                <div id="blog-view-timeline" class="blog-timeline"></div>
+                <nav id="blog-timeline-pagination" class="timeline-pagination" aria-label="时间线翻页" hidden>
+                    <button type="button" data-timeline-prev>往前</button>
+                    <span data-timeline-label></span>
+                    <button type="button" data-timeline-next>往后</button>
+                </nav>
+            </aside>
+        </div>
+
+        <section id="view-content" class="panel content-primary" aria-live="polite"><!-- 中间部分内容区域1 -->
+            <h2>内容区域</h2>
+            <p class="loading-text">正在加载页面…</p>
+        </section>
+
+        <div class="sidebar-stack sidebar-stack-right">
+            <aside class="panel sidebar-right"><!-- 内容区域右侧 -->
+                <h2>今日</h2>
+                <div><!-- 侧边栏·右内容区域 -->
+                    <p id="current-date" class="current-date"></p>
+                    <dl class="side-stats">
+                        <div><dt>收录网站</dt><dd data-stat="links">0</dd></div>
+                        <div><dt>实用分类</dt><dd data-stat="categories">0</dd></div>
+                    </dl>
+                    <p class="privacy-note">无需注册，偏好设置仅保存在本地浏览器。</p>
+                </div>
+            </aside>
+            <aside id="blog-recommend-panel" class="panel blog-side-panel" hidden>
+                <h2>推荐阅读</h2>
+                <div id="blog-view-recommendations"></div>
+                <nav id="blog-recommend-pagination" class="recommend-pagination" aria-label="推荐阅读翻页" hidden>
+                    <button type="button" data-recommend-prev>上一页</button>
+                    <span data-recommend-label></span>
+                    <button type="button" data-recommend-next>下一页</button>
+                </nav>
+            </aside>
+        </div>
+    </div>
+    
+    <footer class="site-footer"><!-- 底部中间页脚 -->
+        <nav  class="panel content-secondary">
+            <div class="section-heading">
+                <h2>精选直达</h2>
+                <a href="./index.html/links" data-route="links">查看全部</a>
+            </div>
+            <div class="quick-links" data-quick-links></div>
+            <br>
+            <div class="section-heading">
+                    <p><strong>YELINK</strong> ，让出发更简单。</p>
+                <section><p>© <span id="current-year"></span> YELINK · 本地优先</p></section>
+            </div>
+            
+                <div class="footer-links" style="align-items: center; display: flex; justify-content: center;">
+                    <a href="./index.html/about" data-route="about">关于我们</a>
+                    ｜
+                    <a href="./index.html/settings" data-route="settings">偏好设置</a>
+                </div>
+        </nav>
+            
+                
+        
+    </footer>
+</body>
+</html>

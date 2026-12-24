@@ -11,7 +11,7 @@
     --accent-soft: #dff2e9;
     --nav-bg: rgba(245, 247, 246, 0.92);
     --shadow: 0 12px 32px rgba(24, 35, 31, 0.06);
-    --background: url('./media/img/YE-LINK.svg');
+    --background: url('../media/img/YE-LINK.svg');
 }
 
 :root[data-theme="dark"] {
@@ -27,7 +27,7 @@
     --accent-soft: #233c31;
     --nav-bg: rgba(17, 23, 20, 0.92);
     --shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-    --background: url('./media/img/YE-LINK.svg');
+    --background: url('../media/img/YE-LINK.svg');
 }
 
 :root[data-style-scheme="ink"] {

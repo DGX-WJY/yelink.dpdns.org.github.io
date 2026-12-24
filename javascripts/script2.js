@@ -73,9 +73,7 @@
     function renderLanding() {
         document.querySelectorAll("[data-stat]").forEach((node) => {
             node.textContent = node.dataset.stat === "categories" ? data.categories.length : data.links.length;
-            node.textContent = node.dataset.stat === "categories" ? data.categories.length : data.blogs.length;
         });
-
         const quick = document.querySelector("[data-quick-links]");
         if (quick) {
             quick.innerHTML = data.links.filter((link) => link.quick).map((link) => `
@@ -101,7 +99,7 @@
         document.querySelectorAll("[data-route]").forEach((link) => {
             if (link.dataset.route === routeName) link.setAttribute("aria-current", "page");
             else link.removeAttribute("aria-current");
-        },
+        }
         document.querySelectorAll("[data-route]").forEach((blog) => {
             if (blog.dataset.route === routeName) blog.setAttribute("aria-current", "page");
             else blog.removeAttribute("aria-current");
